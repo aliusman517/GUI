@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Myra AI Assistant</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app__header">
+        <div>
+          <p class="app__eyebrow">AI Companion</p>
+          <h1>Myra</h1>
+          <p class="app__subtitle">Your intelligent, responsive assistant</p>
+        </div>
+        <div class="status-panel" aria-live="polite">
+          <div class="status-panel__item">
+            <span class="status-dot" data-status="voice"></span>
+            <span>Voice chat: <strong id="voice-status">Offline</strong></span>
+          </div>
+          <div class="status-panel__item">
+            <span class="status-dot" data-status="video"></span>
+            <span>Video call: <strong id="video-status">Idle</strong></span>
+          </div>
+          <div class="status-panel__item">
+            <span class="status-dot" data-status="screen"></span>
+            <span>Screen share: <strong id="screen-status">Disabled</strong></span>
+          </div>
+        </div>
+      </header>
+
+      <main class="app__main">
+        <section class="card card--chat" aria-label="Conversation">
+          <header class="card__header">
+            <h2>Conversation</h2>
+            <p>Ask Myra anything. She learns from every exchange.</p>
+          </header>
+          <div class="chat-history" role="log" aria-live="polite">
+            <div class="chat-bubble chat-bubble--assistant">
+              <strong>Myra</strong>
+              <p>Good evening! Ready to start a voice or video session?</p>
+            </div>
+            <div class="chat-bubble chat-bubble--user">
+              <strong>You</strong>
+              <p>Let’s begin with a quick update on my schedule.</p>
+            </div>
+          </div>
+          <div class="chat-input">
+            <label class="sr-only" for="message">Type your message</label>
+            <input
+              id="message"
+              type="text"
+              placeholder="Type a message to Myra..."
+              autocomplete="off"
+            />
+            <button class="btn btn--primary" type="button">Send</button>
+          </div>
+          <div class="chat-actions">
+            <button class="btn btn--ghost" type="button" id="voice-btn">
+              <span class="btn__icon">🎙️</span>
+              Start voice chat
+            </button>
+            <button class="btn btn--ghost" type="button" id="video-btn">
+              <span class="btn__icon">📹</span>
+              Start video call
+            </button>
+            <label class="btn btn--ghost btn--file" for="file-upload">
+              <span class="btn__icon">📎</span>
+              Share a file
+            </label>
+            <input id="file-upload" type="file" />
+            <span class="file-status" id="file-status" aria-live="polite"></span>
+          </div>
+        </section>
+
+        <section class="card card--controls" aria-label="Live controls">
+          <header class="card__header">
+            <h2>Live session controls</h2>
+            <p>Manage calls, screen sharing, and audio states.</p>
+          </header>
+          <div class="control-grid">
+            <button class="btn btn--primary" type="button" id="voice-toggle">
+              Activate voice
+            </button>
+            <button class="btn btn--primary" type="button" id="video-toggle">
+              Enable video
+            </button>
+            <div class="toggle">
+              <input type="checkbox" id="screen-toggle" />
+              <label for="screen-toggle">Share screen</label>
+            </div>
+            <div class="call-feedback">
+              <h3>Call feedback</h3>
+              <p id="call-feedback">No active call. Start a session to connect.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card card--settings" aria-label="Settings">
+          <header class="card__header">
+            <h2>Settings</h2>
+            <p>Personalize Myra to match your workflow and accessibility needs.</p>
+          </header>
+          <form class="settings-grid">
+            <label>
+              Voice profile
+              <select>
+                <option>Calm &amp; warm</option>
+                <option>Energetic</option>
+                <option>Focused</option>
+              </select>
+            </label>
+            <label>
+              Responsiveness
+              <input type="range" min="1" max="5" value="4" />
+            </label>
+            <label>
+              Appearance
+              <select>
+                <option>Cosmic violet</option>
+                <option>Oceanic blue</option>
+                <option>Sunrise amber</option>
+              </select>
+            </label>
+            <label class="toggle">
+              <input type="checkbox" checked />
+              High contrast mode
+            </label>
+            <label class="toggle">
+              <input type="checkbox" />
+              Reduced motion
+            </label>
+            <label class="toggle">
+              <input type="checkbox" />
+              Screen reader prompts
+            </label>
+          </form>
+        </section>
+      </main>
+
+      <footer class="app__footer">
+        <p>Myra keeps your conversations secure and private.</p>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
